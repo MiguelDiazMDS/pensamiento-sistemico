@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pensamiento sistémico</title>
+<meta name="claude:search" content="Guía visual e interactiva en español sobre el pensamiento sistémico (systems thinking). Explica el modelo del iceberg, stocks y flujos, bucles de refuerzo y de equilibrio, retrasos, límites al crecimiento, cuellos de botella, puntos de apalancamiento, holgura y arquetipos de sistemas con simuladores, gráficos y dos casos resueltos. Incluye el juego de la ducha, una cocina con cuello de botella, la lista de los doce puntos de apalancamiento de Donella Meadows y una hoja de reglas para marcar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1417);--ink:light-dark(#15191c,#e8edef);--mute:light-dark(#56626a,#9eabb3);
+--line:light-dark(#dfe5e8,#28343b);--soft:light-dark(#f1f5f6,#152026);
+--red:light-dark(#b42318,#ff6b57);--rs:light-dark(#fde6e2,#3b1d1a);
+--sea:light-dark(#0d3a4b,#082330);--sea2:light-dark(#155064,#0f3443)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0 0 .45em}
+h1{font-size:clamp(40px,6vw,52px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:clamp(24px,2.6vw,30px)}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+ol,ul{padding-left:1.2em}
+.band{padding-block:clamp(40px,5vw,76px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin-inline:auto}
+section.band{border-top:1px solid var(--line)}
+.sea{--ink:#f1f7f9;--mute:#a7c4cf;--line:#2b5667;--soft:#11455a;--red:#ff7a66;--rs:rgba(255,122,102,.2);background:var(--sea);color:var(--ink)}
+.sec{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.sec+.sec{margin-top:clamp(48px,6vw,80px)}
+@media(max-width:880px){.sec{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:19px}
+.mute{color:var(--mute)}
+.sm{font-size:15px}
+.fig{background:var(--soft);border-radius:16px;padding:clamp(14px,2.4vw,26px)}
+.fig+.fig{margin-top:16px}
+.cap{font:italic 17px/1.4 "EB Garamond",Georgia,serif;color:var(--mute);margin:10px 0 0}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.rule{border-block:1px solid currentColor;padding:14px 6px 16px;margin:28px 0 0;text-align:center;max-width:68ch}
+.rule b{display:block;color:var(--red);font-weight:600;font-size:14px}
+.rule q{display:block;font:italic 22px/1.32 "EB Garamond",Georgia,serif;quotes:none;margin-top:4px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center;margin-top:8px}
+.ctl label{font-weight:600;font-size:15px}
+.ctl output{font-weight:700;font-variant-numeric:tabular-nums}
+.ctl input{grid-column:1/-1}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;cursor:pointer;background:transparent}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{font:inherit}
+.btn{min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sea .btn[aria-pressed=true]{color:var(--sea)}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sq{min-width:44px;padding:0 6px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+svg{display:block;max-width:100%}
+svg.ch{width:100%;overflow:visible;margin-top:8px}
+.ax{fill:none;stroke:var(--ink);stroke-width:1.6}
+.ln{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.ln.r{stroke:var(--red);stroke-dasharray:8 6}
+.ln.rs{stroke:var(--red)}
+.ln.g{stroke:var(--mute);stroke-width:2;stroke-dasharray:3 6}
+.ref{stroke:var(--red);stroke-width:1.5;stroke-dasharray:5 5}
+.bd{fill:var(--rs)}
+text.t{font:italic 17px "EB Garamond",Georgia,serif;fill:var(--ink)}
+text.s{font:13px "Source Sans 3",sans-serif;fill:var(--mute)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 34px;margin:10px 0 4px}
+.kpis div{display:grid}
+.kpis small{font-size:14px;color:var(--mute)}
+.kpis span{font:500 clamp(26px,3.2vw,36px)/1.1 "EB Garamond",Georgia,serif}
+.kpis .red span{color:var(--red)}
+nav.scroll{display:flex;gap:4px;padding:8px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+nav.scroll a{text-decoration:none;padding:9px 12px;border-radius:999px;font-weight:600;font-size:15px}
+nav.scroll a:hover{background:var(--soft)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+/* hero */
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"t i" "c i";gap:8px clamp(24px,4vw,64px);align-items:start}
+.hg .t{grid-area:t}.hg .i{grid-area:i;margin:0}.hg .c{grid-area:c}
+@media(max-width:880px){.hg{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "i" "c"}.hg .i svg{max-height:62vh;margin-inline:auto}}
+.hero h1{font-size:clamp(44px,7vw,52px)}
+#ice{width:100%;height:auto}
+#ice .ly{cursor:pointer}
+#ice .ly :is(rect,polygon){fill:var(--lf);transition:fill .25s}
+#ice .ly.on :is(rect,polygon){fill:#d8432f}
+#ice .ly:focus-visible{outline:none}
+#ice .ly:focus-visible :is(rect,polygon){stroke:#fff;stroke-width:3}
+#ice text{pointer-events:none}
+#ice text.lb{font:italic 22px "EB Garamond",Georgia,serif;fill:#0d3a4b;text-anchor:middle}
+#ice text.lb.on{fill:#fff}
+#ice text.sd{font:14px "Source Sans 3",sans-serif;fill:#a7c4cf}
+.card{background:var(--sea2);border-radius:16px;padding:18px 20px;margin-top:6px}
+.card h3{margin-bottom:.2em}
+.card .q{font:italic 19px/1.35 "EB Garamond",Georgia,serif;color:var(--mute);margin-bottom:.6em}
+.lev{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute);margin:2px 0 6px}
+.lev i{display:flex;gap:4px}.lev i b{width:26px;height:10px;border-radius:5px;background:rgba(255,255,255,.2)}.lev i b.f{background:var(--red)}
+/* bars */
+.hb{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;align-items:center;font-size:15px}
+.hb .tr{display:grid;gap:4px}
+.hb .tr i{display:block;height:12px;border-radius:6px;background:var(--mute)}
+.hb .tr i.r{background:var(--red)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.leg span::before{content:"";display:inline-block;width:18px;height:10px;border-radius:5px;background:var(--mute);margin-right:6px;vertical-align:middle}
+.leg span.r::before{background:var(--red)}
+/* loop */
+@keyframes flow{to{stroke-dashoffset:-60}}
+#loopd{animation:flow 3s linear infinite}
+/* shower */
+.thermo{position:relative;height:22px;border-radius:11px;background:linear-gradient(90deg,#3f86b3,#cfe3ec 42%,#f3b39f 60%,#c0392b);margin:8px 0 22px}
+.thermo .z{position:absolute;top:-4px;bottom:-4px;border:2px solid var(--ink);border-radius:6px}
+.thermo .m{position:absolute;top:-8px;width:4px;height:38px;background:var(--ink);border-radius:2px;transform:translateX(-2px)}
+.thermo small{position:absolute;top:26px;font-size:13px;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.shtop{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline}
+.shtop .tmp{font:500 48px/1 "EB Garamond",Georgia,serif;font-variant-numeric:tabular-nums}
+#shs{font-weight:600}
+/* kitchen */
+.krow{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.2em 44px 44px;gap:6px;align-items:center;margin-bottom:6px;font-size:15px}
+.krow b{text-align:right;font-variant-numeric:tabular-nums}
+.kb{position:relative;height:30px;background:var(--bg);border-radius:6px}
+.kb i{position:absolute;inset:0 auto 0 0;background:var(--ink);opacity:.85;border-radius:6px}
+.krow.bn .kb i{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 2l4-4M0 8l8-8M6 10l4-4' stroke='%23b42318' stroke-width='1.6'/%3E%3C/svg%3E") var(--rs);border:2px solid var(--red);opacity:1}
+.krow.bn span{color:var(--red);font-weight:700}
+.kb em{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--red)}
+#kitm{min-height:3.2em}
+/* chain */
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:16px 0 8px}
+.chain .dot{width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.chain .ar{width:34px;height:2px;background:var(--ink);position:relative;margin-right:6px}
+.chain .ar::after{content:"";position:absolute;right:-7px;top:-5px;border:6px solid transparent;border-left:8px solid var(--ink)}
+.chain .bx{width:40px;height:40px;margin-left:8px;border:2px dashed var(--ink)}
+.chain .bx.on{border:2px solid var(--ink);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 2l4-4M0 8l8-8M6 10l4-4' stroke='%23b42318' stroke-width='1.6'/%3E%3C/svg%3E")}
+.steps{margin:0;padding-left:1.4em;font-size:15px}
+.verdict{font:italic 21px/1.3 "EB Garamond",Georgia,serif;margin:10px 0 0}
+/* slack */
+.trk{position:relative;height:40px;background:var(--bg);border-radius:8px;margin:4px 0 12px;overflow:hidden}
+.trk div{position:absolute;top:4px;bottom:4px;border-radius:5px;font-size:13px;line-height:32px;padding:0 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;border:1.5px solid var(--ink)}
+.trk .p{border-style:dashed;color:var(--mute);border-color:var(--mute)}
+.trk .ok{background:var(--ink);color:var(--bg)}
+.trk .lt{background:var(--rs);border-color:var(--red)}
+.trk .ov{background:var(--red);border-color:var(--red);color:#fff}
+.trk .dl{background:repeating-linear-gradient(45deg,transparent 0 4px,var(--red) 4px 5.5px);border-color:var(--red)}
+.trk .end{border:0;border-left:2px dashed var(--red);border-radius:0;top:0;bottom:0;padding:0}
+.tl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.rlab{font-size:14px;font-weight:600}
+/* anna */
+.ann{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px 12px;align-items:center;font:italic 18px "EB Garamond",Georgia,serif}
+.ann i{display:block;height:28px;border:2px solid var(--ink);border-radius:4px}
+.ann i.w{background:repeating-linear-gradient(45deg,transparent 0 5px,var(--red) 5px 6.5px);text-align:center;font-style:italic;line-height:24px}
+/* map */
+#map [data-n]{transition:opacity .3s}
+#map .lp{transition:stroke .3s}
+#map.l4 .lp{stroke:var(--red);stroke-width:3}
+.stl{list-style:none;padding:0;margin:0;counter-reset:s}
+.stl li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;color:var(--mute)}
+.stl li button{width:44px;height:44px;border-radius:50%;border:1.5px solid currentColor;background:transparent;color:inherit;font:italic 22px "EB Garamond",Georgia,serif;cursor:pointer}
+.stl li.on{color:var(--ink)}
+.stl li.on button{background:var(--red);border-color:var(--red);color:#fff}
+.stl li p{margin:9px 0 0}
+/* stairs */
+#stair g{cursor:pointer}
+#stair rect{fill:var(--soft);stroke:var(--ink);stroke-width:1.6}
+#stair g.on rect{fill:url(#hx);stroke:var(--red);stroke-width:2.4}
+#stair g:focus-visible{outline:none}
+#stair g:focus-visible rect{stroke-width:4}
+.mw{display:grid;gap:6px;margin-top:14px}
+.mr{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:4px 12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.mr b{font:500 26px/1 "EB Garamond",Georgia,serif;color:var(--red)}
+.mr .bar{height:8px;border-radius:4px;background:var(--red);margin:6px 0 4px}
+.mr strong{display:block;font-size:16px}
+.mr span{font-size:15px;color:var(--mute)}
+.mr.dim{opacity:.45}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+@media(max-width:760px){.mcols{grid-template-columns:minmax(0,1fr)}}
+/* archetypes */
+.arq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+@media(max-width:760px){.arq{grid-template-columns:minmax(0,1fr)}}
+.arq article{background:var(--soft);border-radius:16px;padding:20px 22px}
+.lp2{display:flex;gap:10px;align-items:baseline;font-size:15px;margin:6px 0}
+.lp2 b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 15px "Source Sans 3",sans-serif;color:#fff;background:var(--ink)}
+.lp2 b.R{background:var(--red)}
+.arq h3{margin-bottom:.35em}
+.arq p{font-size:16px;margin:.7em 0 0}
+/* timeline */
+.tln{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:20px}
+@media(max-width:900px){.tln{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tln{grid-template-columns:minmax(0,1fr)}}
+.tln div{border-top:2px solid var(--ink);padding-top:10px}
+.tln b{display:block;font:500 36px/1 "EB Garamond",Georgia,serif;color:var(--red);margin-bottom:6px}
+.tln p{font-size:15px;margin:0}
+/* rules */
+.rl{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;counter-reset:r}
+@media(max-width:760px){.rl{grid-template-columns:minmax(0,1fr)}}
+.rl li{border-bottom:1px solid var(--line)}
+.rl label{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;cursor:pointer;font:italic 19px/1.35 "EB Garamond",Georgia,serif}
+.rl input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--red)}
+.rl input:checked+span{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}
+.prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden;margin:6px 0}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+footer{font-size:15px}
+footer li{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<pattern id="hx" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" style="fill:var(--rs)"/><line x1="0" y1="0" x2="0" y2="8" style="stroke:var(--red);stroke-width:1.6"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--red)"/></marker>
+</defs></svg>
+
+<header class="band sea hero">
+ <div class="in hg">
+  <div class="t">
+   <h1>Pensamiento sistémico</h1>
+   <p class="lead">La mayoría de los problemas no son nuevos: son los de siempre, que vuelven. Arreglas algo, desaparece un tiempo y regresa con la misma forma. Si un problema se repite, algo lo está produciendo. Pensar en sistemas es el hábito de buscar esa causa y cambiarla, en lugar de pelear una y otra vez con el mismo síntoma.</p>
+  </div>
+  <figure class="i">
+   <svg id="ice" viewBox="0 0 420 470" role="group" aria-label="Iceberg con cuatro capas: evento, patrón, estructura y modelo mental">
+    <defs><clipPath id="ib"><polygon points="146,132 274,132 334,170 364,250 372,330 322,420 205,452 100,424 52,332 66,222 108,162"/></clipPath></defs>
+    <text class="sd" x="12" y="122">Lo que se ve</text>
+    <text class="sd" x="12" y="156">Lo que no se ve</text>
+    <g class="ly" data-l="ev" tabindex="0" role="button" aria-label="Evento" style="--lf:#f4fafc"><polygon points="210,14 178,72 146,132 274,132 246,66"/></g>
+    <g clip-path="url(#ib)">
+     <g class="ly" data-l="pa" tabindex="0" role="button" aria-label="Patrón" style="--lf:#cfe5ec"><rect x="40" y="132" width="340" height="96"/></g>
+     <g class="ly" data-l="es" tabindex="0" role="button" aria-label="Estructura" style="--lf:#9fc7d5"><rect x="40" y="228" width="340" height="110"/></g>
+     <g class="ly" data-l="mm" tabindex="0" role="button" aria-label="Modelo mental" style="--lf:#75a8ba"><rect x="40" y="338" width="340" height="120"/></g>
+    </g>
+    <polygon points="146,132 274,132 334,170 364,250 372,330 322,420 205,452 100,424 52,332 66,222 108,162" fill="none" stroke="#eef7fa" stroke-width="2"/>
+    <polygon points="210,14 178,72 146,132 274,132 246,66" fill="none" stroke="#0d3a4b" stroke-width="1.5" pointer-events="none"/>
+    <path d="M0 132H140M280 132H420M352 146H400M372 160H406" stroke="#eef7fa" stroke-width="2"/>
+    <path d="M238 52 L300 40" stroke="#eef7fa" stroke-width="1.5"/>
+    <text class="lb" data-l="ev" x="318" y="46" style="fill:#eef7fa;text-anchor:start">Evento</text>
+    <text class="lb" data-l="pa" x="210" y="188">Patrón</text>
+    <text class="lb" data-l="es" x="210" y="290">Estructura</text>
+    <text class="lb" data-l="mm" x="210" y="398">Modelo mental</text>
+   </svg>
+  </figure>
+  <div class="c">
+   <p class="sm mute" style="margin:0">Elige un caso y toca cada capa del iceberg.</p>
+   <div class="seg" data-k="case" data-f="ice">
+    <button class="btn" data-v="din">Dinero a fin de mes</button>
+    <button class="btn" data-v="tar">Llegar tarde</button>
+    <button class="btn" data-v="eq">Un equipo que pierde gente</button>
+   </div>
+   <div class="card" id="iced" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+ <a href="#iceberg">Iceberg</a><a href="#sistema">Sistema</a><a href="#stocks">Stocks y flujos</a><a href="#refuerzo">Refuerzo</a><a href="#equilibrio">Equilibrio</a><a href="#retrasos">Retrasos</a><a href="#limites">Límites</a><a href="#cuello">Cuello de botella</a><a href="#palanca">Apalancamiento</a><a href="#rutinas">Rutinas</a><a href="#entorno">Entorno</a><a href="#arreglos">Arreglos que fallan</a><a href="#holgura">Holgura</a><a href="#casos">Casos</a><a href="#mapa">Mapa</a><a href="#empujar">Dónde empujar</a><a href="#arquetipos">Arquetipos</a><a href="#historia">Historia</a><a href="#reglas">Reglas</a>
+</nav>
+
+<main>
+<section class="band" id="iceberg"><div class="in sec">
+ <div>
+  <h2>Mira debajo del evento</h2>
+  <p>Lo primero que notas de un problema es el momento en que sale mal. Ese momento es un <b>evento</b>. Como parece algo puntual, lo resuelves y sigues adelante. Pero si el mismo evento se repite, ya no es un accidente: es un <b>patrón</b>. Bajo el patrón hay una <b>estructura</b>, los hábitos, reglas y conexiones que hacen que el patrón ocurra. Y más abajo están los <b>modelos mentales</b>: las creencias que dieron forma a esa estructura y la mantienen en pie.</p>
+  <p>Piensa en alguien que se queda sin dinero unos días antes de cada cobro. Quedarse sin dinero una vez es un evento. Quedarse sin dinero todos los meses es un patrón. La estructura puede ser que todo el dinero está en una sola cuenta y se gasta según entra. La mayoría de la gente pone su esfuerzo en el evento, que es donde el esfuerzo cambia menos. El mismo esfuerzo aplicado a la estructura impide que el evento vuelva.</p>
+  <p>Cada capa explica la de arriba: las creencias dan forma a las estructuras, las estructuras producen patrones y los patrones asoman como eventos. Por eso la palanca crece a medida que bajas, aunque lo de abajo también cuesta más de ver y de cambiar. La metáfora procede del «iceberg cultural» del antropólogo Edward T. Hall (1976), y la teoría de sistemas la adoptó para estas cuatro capas.</p>
+  <div class="rule"><b>Regla</b><q>Cuando el mismo problema ocurra dos veces, deja de limitarte a arreglarlo. Mira qué pasó justo antes las dos veces: ahí suele estar la causa.</q></div>
+ </div>
+ <div class="fig">
+  <h3>Dónde se empuja y dónde cambia algo</h3>
+  <div class="hb" id="effort"></div>
+  <div class="leg"><span>Esfuerzo que solemos dedicar</span><span class="r">Cambio duradero que produce</span></div>
+  <p class="note">Esquema ilustrativo, sin datos medidos: resume la idea, no la cuantifica.</p>
+  <div class="card" style="background:var(--bg);margin-top:18px">
+   <p class="q" style="margin-bottom:.3em;color:var(--ink)">Preguntas para bajar un nivel</p>
+   <ul class="sm" style="margin:0">
+    <li><b>Evento.</b> ¿Qué ha pasado exactamente?</li>
+    <li><b>Patrón.</b> ¿Ha pasado antes? ¿Cada cuánto? ¿Va a más?</li>
+    <li><b>Estructura.</b> ¿Qué reglas, hábitos o conexiones lo hacen probable?</li>
+    <li><b>Modelo mental.</b> ¿Qué tendría que creer alguien para montar las cosas así?</li>
+   </ul>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="sistema"><div class="in sec">
+ <div>
+  <h2>Un sistema es más que la suma de sus piezas</h2>
+  <p>Un sistema es un conjunto de partes que se afectan entre sí y trabajan juntas hacia un propósito. Un montón de arena también tiene partes, pero los granos no se hacen nada unos a otros, así que es solo un montón. En un sistema, cada parte cambia lo que hacen las demás.</p>
+  <p>Donella Meadows lo resumía en tres ingredientes: <b>elementos</b>, <b>interconexiones</b> y <b>propósito</b>. Los elementos son lo más fácil de ver y lo menos decisivo. Un equipo de fútbol puede cambiar a todos sus jugadores y seguir siendo reconocible. Si cambias las reglas y se juega con las manos, tienes otro juego. Si cambias el propósito, de ganar a pasarlo bien, se reorganiza todo lo demás.</p>
+  <p>Por eso sustituir una pieza suele cambiar menos de lo que se espera. Si las conexiones y el propósito siguen igual, la pieza nueva pronto se comporta como la vieja, y vuelve el resultado de siempre. Es el directivo nuevo que, al cabo de un año, toma las mismas decisiones que el anterior.</p>
+  <div class="rule"><b>Regla</b><q>Antes de cambiar una cosa en tu vida, mira todo lo que hay a su alrededor y que seguirá igual. Si todo eso sigue igual, el problema probablemente volverá.</q></div>
+ </div>
+ <div>
+  <div class="fig">
+   <div class="seg" data-k="sys" data-f="sys">
+    <button class="btn" data-v="pieza">Cambia una pieza</button>
+    <button class="btn" data-v="conex">Cambia las conexiones</button>
+    <button class="btn" data-v="prop">Cambia el propósito</button>
+   </div>
+   <svg id="sysv" viewBox="0 0 460 250" role="img" aria-label="Un montón de granos frente a un sistema de nodos conectados"></svg>
+   <p class="cap" id="sysc" aria-live="polite"></p>
+  </div>
+  <div class="fig">
+   <h3>Qué define a un sistema</h3>
+   <div class="hb" id="infl"></div>
+   <p class="note">Según Meadows, cuanto más abajo en esta lista, más cambia el comportamiento del sistema si lo tocas.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="stocks"><div class="in sec">
+ <div>
+  <h2>Lo acumulado se mueve despacio: trabaja en los flujos</h2>
+  <p>Un <b>stock</b> es una cantidad que se acumula con el tiempo, como el agua de una bañera. Un <b>flujo</b> es el ritmo al que esa cantidad sube o baja: el grifo que la llena y el desagüe que la vacía. El nivel solo sube mientras entra más por el grifo de lo que sale por el desagüe.</p>
+  <p>Muchas de las cosas que te importan son stocks: los ahorros, la forma física, la reputación, la confianza dentro de un equipo, lo que sabes, incluso el cansancio acumulado. No puedes cambiar un stock directamente. Solo puedes cambiar lo que entra y lo que sale, y el nivel lo sigue poco a poco.</p>
+  <p>Por eso un buen mes de ahorro apenas se nota. La gente abandona a menudo porque mira una y otra vez el nivel, que casi no se mueve, cuando lo que de verdad controla es el flujo. Los stocks también hacen de amortiguador: dan estabilidad y tiempo para reaccionar, pero hacen que cualquier cambio tarde en verse.</p>
+  <div class="rule"><b>Regla</b><q>Decide de qué quieres más, por ejemplo ahorro. Escribe qué lo aumenta y qué lo reduce. Trabaja en esas dos cosas y deja de mirar el total cada día.</q></div>
+ </div>
+ <div class="fig">
+  <svg id="tub" viewBox="0 0 360 270" role="img" aria-label="Bañera: el grifo es la entrada, el desagüe la salida y el agua el stock">
+   <defs><clipPath id="tubc"><path d="M52 132H318V170Q318 228 260 228H110Q52 228 52 170Z"/></clipPath></defs>
+   <g clip-path="url(#tubc)"><rect id="water" x="40" y="200" width="290" height="120" style="fill:var(--rs)"/><path id="wave" d="M40 0q10-5 20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0t20 0" fill="none" style="stroke:var(--red)" stroke-width="2"/></g>
+   <path d="M52 132H318V170Q318 228 260 228H110Q52 228 52 170Z" fill="none" style="stroke:var(--ink)" stroke-width="3"/>
+   <rect x="38" y="120" width="294" height="14" rx="7" style="fill:var(--bg);stroke:var(--ink)" stroke-width="3"/>
+   <path d="M72 120V48a22 22 0 0 1 44 0V60M60 82H72" fill="none" style="stroke:var(--ink)" stroke-width="4"/>
+   <circle cx="56" cy="82" r="6" style="fill:var(--ink)"/>
+   <path d="M96 228q-6 18-20 18M276 228q6 18 20 18" fill="none" style="stroke:var(--ink)" stroke-width="3"/>
+   <circle cx="72" cy="248" r="6" style="fill:var(--bg);stroke:var(--ink)" stroke-width="3"/><circle cx="300" cy="248" r="6" style="fill:var(--bg);stroke:var(--ink)" stroke-width="3"/>
+   <path d="M178 228v12M192 228v12" style="stroke:var(--ink)" stroke-width="3"/>
+   <line id="fin" x1="116" y1="66" x2="116" y2="180" style="stroke:var(--red)" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+   <line id="fout" x1="185" y1="234" x2="185" y2="262" style="stroke:var(--red)" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+   <text class="t" x="128" y="92">Entrada</text>
+   <text class="t" x="200" y="262">Salida</text>
+   <text class="t" id="tubv" x="185" y="208" text-anchor="middle" style="font-size:22px">Stock</text>
+  </svg>
+  <div class="ctl"><label for="tin">Entra cada mes en tu cuenta de ahorro</label><output id="tino"></output><input type="range" id="tin" min="0" max="1200" step="50" value="400" data-f="tub"></div>
+  <div class="ctl"><label for="tout">Sale cada mes de esa cuenta</label><output id="touto"></output><input type="range" id="tout" min="0" max="1200" step="50" value="300" data-f="tub"></div>
+  <div class="seg"><button class="btn go" id="tplay">Ver pasar 24 meses</button></div>
+  <div class="kpis" id="tubk"></div>
+  <svg class="ch" id="tubch" height="220" role="img" aria-label="Evolución del stock de ahorro"></svg>
+  <p class="note">Ejemplo con un saldo inicial de 3.000 €.</p>
+ </div>
+</div></section>
+
+<section class="band" id="refuerzo"><div class="in sec">
+ <div>
+  <h2>Lo que crece por su propio tamaño se acelera</h2>
+  <p>Algunas cosas crecen por su propio tamaño. Los ahorros generan intereses, los intereses se suman a los ahorros y, al año siguiente, esa cantidad mayor genera todavía más intereses. Es un <b>bucle de refuerzo</b>: cuanto más hay de algo, más rápido crece.</p>
+  <p>El mismo bucle puede jugar en tu contra. Una deuda crece exactamente igual, porque los intereses impagados se suman a la deuda y luego también generan intereses. Un bucle de refuerzo empieza despacio y después se acelera, así que, cuando ya es fácil de ver, ya es difícil de parar.</p>
+  <p>Estos bucles están detrás de todos los círculos virtuosos y viciosos: un producto que gusta atrae usuarios que atraen a más usuarios; un rumor que se extiende; un equipo desmotivado que pierde a sus mejores personas y se desmotiva todavía más. Para estimar su velocidad sirve la regla del 72: divide 72 entre el porcentaje de crecimiento anual y obtendrás, aproximadamente, los años que tarda en duplicarse.</p>
+  <div class="rule"><b>Regla</b><q>Busca en tu vida algo que se alimente a sí mismo y vaya a peor, como una deuda que crece. Páralo pronto, mientras todavía es pequeño.</q></div>
+ </div>
+ <div class="fig">
+  <div class="seg" data-k="cm" data-f="comp"><button class="btn" data-v="ah">Ahorro de 10.000 € a 30 años</button><button class="btn" data-v="de">Deuda de 3.000 € sin pagar, 10 años</button></div>
+  <svg id="loop" viewBox="0 0 300 210" style="max-width:340px;margin:auto" role="img" aria-label="Bucle de refuerzo">
+   <circle id="loopd" cx="150" cy="112" r="46" fill="none" style="stroke:var(--mute)" stroke-width="1.5" stroke-dasharray="4 8"/>
+   <path d="M88 82A70 70 0 0 1 128 46" fill="none" style="stroke:var(--red)" stroke-width="2.5" marker-end="url(#arr)"/>
+   <path d="M196 54A70 70 0 0 1 218 132" fill="none" style="stroke:var(--red)" stroke-width="2.5" marker-end="url(#arr)"/>
+   <path d="M190 172A70 70 0 0 1 104 168" fill="none" style="stroke:var(--red)" stroke-width="2.5" marker-end="url(#arr)"/>
+   <text class="t" id="l1" x="160" y="34" text-anchor="middle">Ahorro</text>
+   <text class="t" id="l2" x="232" y="156" text-anchor="middle">Intereses</text>
+   <text class="t" id="l3" x="62" y="156" text-anchor="middle">Suma mayor</text>
+   <text class="s" x="150" y="116" text-anchor="middle">se repite</text>
+  </svg>
+  <div class="ctl"><label for="rate">Interés anual</label><output id="rateo"></output><input type="range" id="rate" min="1" max="30" step="1" value="7" data-f="comp"></div>
+  <div class="kpis" id="compk"></div>
+  <svg class="ch" id="compch" height="230" role="img" aria-label="Crecimiento compuesto frente a crecimiento lineal"></svg>
+ </div>
+</div></section>
+
+<section class="band" id="equilibrio"><div class="in sec">
+ <div>
+  <h2>Hay fuerzas que te devuelven al punto de partida</h2>
+  <p>Un termostato mantiene una habitación a la misma temperatura. Cuando la habitación está más fría que la consigna, se enciende la calefacción; cuando está más caliente, se apaga. Es un <b>bucle de equilibrio</b>: un bucle que, una y otra vez, devuelve algo a un nivel fijado.</p>
+  <p>Las personas también tenemos niveles fijados, y funcionan igual. El peso corporal es uno habitual: después de una dieta, el cuerpo tiende a volver al peso al que está acostumbrado. Lo mismo ocurre con el nivel de gasto, el orden de la casa o el ritmo de trabajo de un equipo. Cuando empujas contra un bucle de equilibrio solo con fuerza de voluntad, el bucle empuja de vuelta. Por eso un arranque de esfuerzo funciona un tiempo y luego se apaga. Un cambio solo dura cuando se mueve el propio nivel fijado.</p>
+  <p>Fíjate también en el simulador: si el termostato recibe la información tarde, se pasa de largo en las dos direcciones. Un bucle de equilibrio con retraso no se queda quieto: oscila.</p>
+  <div class="rule"><b>Regla</b><q>Si siempre acabas donde empezaste, más fuerza de voluntad no lo arreglará. Busca lo que te arrastra de vuelta y cambia eso primero.</q></div>
+ </div>
+ <div class="fig">
+  <div class="ctl"><label for="set">Consigna del termostato</label><output id="seto"></output><input type="range" id="set" min="16" max="24" step="1" value="20" data-f="th"></div>
+  <div class="ctl"><label for="dly">Retraso entre medir y reaccionar</label><output id="dlyo"></output><input type="range" id="dly" min="0" max="12" step="1" value="2" data-f="th"></div>
+  <div class="kpis" id="thk"></div>
+  <svg class="ch" id="thch" height="250" role="img" aria-label="Temperatura de la habitación oscilando alrededor de la consigna"></svg>
+  <p class="note">Simulación de 3 horas, minuto a minuto; las franjas rojas marcan cuándo está encendida la calefacción.</p>
+ </div>
+</div></section>
+
+<section class="band" id="retrasos"><div class="in sec">
+ <div>
+  <h2>Los retrasos provocan más malas decisiones que casi ninguna otra cosa</h2>
+  <p>La mayoría de las acciones tardan en dar resultado. El hueco entre hacer algo y ver lo que ha hecho se llama <b>retraso</b>, y los retrasos causan más malas decisiones que casi cualquier otra cosa.</p>
+  <p>Una ducha lo muestra bien. Giras el grifo hacia el agua caliente y no parece pasar nada, así que lo giras más. Unos segundos después el agua quema, porque el primer giro ya era suficiente y el agua caliente solo necesitaba tiempo para recorrer la tubería. Pruébalo en el juego: con retraso, mantenerte en la zona cómoda es mucho más difícil.</p>
+  <p>La vida está llena de versiones lentas de esto, en las que el retraso dura meses en lugar de segundos: el ejercicio, una campaña comercial, una contratación, un cambio de dieta. Cuando al principio no parece pasar nada, la gente o empuja demasiado o abandona justo antes de que llegue el resultado. Si no puedes acortar el retraso, la salida es moverte en pasos pequeños y esperar a ver el efecto de cada uno antes del siguiente.</p>
+  <div class="rule"><b>Regla</b><q>Después de hacer un cambio, dale tiempo para funcionar. Al principio, júzgate solo por si lo has mantenido, no por el resultado.</q></div>
+ </div>
+ <div class="fig">
+  <h3>El juego de la ducha</h3>
+  <p class="sm">Consigue que el agua se quede entre 36 y 40 °C durante 20 segundos. Mueve el grifo con el control deslizante o con las flechas del teclado.</p>
+  <div class="seg" data-k="sd" data-f="shr"><button class="btn" data-v="0">Sin retraso</button><button class="btn" data-v="1">Retraso de 1,5 s</button><button class="btn" data-v="3">Retraso de 3 s</button></div>
+  <div class="shtop"><span class="tmp" id="shtmp">15 °C</span><span id="shs" aria-live="polite">Pulsa «Abrir la ducha»</span></div>
+  <div class="thermo" aria-hidden="true"><div class="z" style="left:50%;width:7.7%"></div><div class="m" id="shm" style="left:9.6%"></div><small style="left:9.6%">fría</small><small style="left:53.8%">cómoda</small><small style="left:90%">quema</small></div>
+  <div class="ctl"><label for="tap">Grifo: de frío a caliente</label><output id="tapo"></output><input type="range" id="tap" min="0" max="100" step="1" value="20" data-f="shv"></div>
+  <div class="seg"><button class="btn go" id="shgo">Abrir la ducha</button></div>
+  <svg class="ch" id="shch" height="220" role="img" aria-label="Posición del grifo frente a temperatura del agua"></svg>
+ </div>
+</div></section>
+
+<section class="band" id="limites"><div class="in sec">
+ <div>
+  <h2>Nada crece para siempre</h2>
+  <p>El crecimiento siempre depende de algo que es limitado, y cuando eso escasea, el crecimiento se frena y luego se detiene, por mucho que empujes. Es un bucle de refuerzo que, tarde o temprano, choca con un bucle de equilibrio: el arquetipo de los <b>límites al crecimiento</b>.</p>
+  <p>Un pequeño negocio que lleva una sola persona es un caso claro. Al principio crece tan rápido como su dueña puede trabajar. Luego se acaban las horas del día y el crecimiento se para. Lo frustrante es que el método que creó el crecimiento no puede eliminar el límite. Trabajar más horas llevó el negocio hasta aquí, pero no lo llevará más lejos, porque ahora lo que escasea son precisamente las horas. Cuando tu progreso se aplana, normalmente has llegado a un límite así.</p>
+  <p>En el simulador, sube las horas: llegas antes al techo, pero el techo no se mueve. Solo sube cuando quitas el límite.</p>
+  <div class="rule"><b>Regla</b><q>Cuando tu progreso se detenga, hacer más de lo mismo no ayudará. Averigua qué se te ha acabado y arregla eso.</q></div>
+ </div>
+ <div class="fig">
+  <div class="ctl"><label for="hw">Horas de trabajo a la semana</label><output id="hwo"></output><input type="range" id="hw" min="40" max="80" step="5" value="50" data-f="lg"></div>
+  <div class="seg"><button class="btn" data-t="hire" data-f="lg">Quitar el límite: contratar ayuda</button></div>
+  <div class="kpis" id="lgk"></div>
+  <svg class="ch" id="lgch" height="250" role="img" aria-label="Curva de crecimiento en S que se aplana al llegar al límite"></svg>
+  <p class="note">Modelo logístico ilustrativo: clientes de un negocio de una sola persona a lo largo de cuatro años.</p>
+ </div>
+</div></section>
+
+<section class="band" id="cuello"><div class="in sec">
+ <div>
+  <h2>El paso más lento marca el ritmo de todo</h2>
+  <p>En cualquier proceso de varios pasos, el más lento decide a qué velocidad puede ir el conjunto. Ese paso es el <b>cuello de botella</b>. Eliyahu Goldratt construyó sobre esta idea la teoría de las restricciones y la popularizó en la novela <i>La meta</i> (1984).</p>
+  <p>Imagina la cocina de un restaurante donde cada plato pasa por cinco pasos. Cuatro pueden con cuarenta platos por hora, pero la parrilla solo cocina quince. Así que la cocina sirve quince platos por hora, por rápido que trabajen los demás. Contratar a un camarero más rápido no cambia nada, porque cada plato sigue esperando a la parrilla. Mejorar cualquier paso que no sea el cuello de botella parece productivo, pero es trabajo perdido; y si aceleras los pasos anteriores, solo consigues una cola más larga delante de la parrilla.</p>
+  <div class="rule"><b>Regla</b><q>Escribe cada paso entre tú y lo que quieres. Encuentra el paso donde las cosas se atascan y arregla solo ese. Después, otro paso será el más lento: vuelve a comprobarlo.</q></div>
+ </div>
+ <div class="fig">
+  <div class="kpis"><div class="red"><small>La cocina sirve</small><span id="kitv"></span></div></div>
+  <div id="kit"></div>
+  <p class="cap" id="kitm" aria-live="polite"></p>
+  <div class="seg"><button class="btn" id="kitr">Volver al inicio</button></div>
+  <p class="note">Capacidad de cada estación en platos por hora. La línea discontinua marca lo que sale de verdad.</p>
+ </div>
+</div></section>
+
+<section class="band" id="palanca"><div class="in sec">
+ <div>
+  <h2>Un cambio pequeño en el sitio justo mueve mucho</h2>
+  <p>En todo sistema hay unos pocos lugares donde un cambio pequeño produce un gran resultado. Son los <b>puntos de apalancamiento</b>, y rara vez están donde va la mayor parte del esfuerzo. El esfuerzo suele ir donde el problema se ve; la palanca está más atrás, en lo que causa el problema.</p>
+  <p>Ahorrar es un buen ejemplo. Decidir cada noche gastar menos exige esfuerzo todos los días y a menudo falla. Programar una transferencia automática a una cuenta de ahorro el día de cobro lleva unos minutos, y después funciona cada mes sin esfuerzo. Así es un buen punto de apalancamiento: un cambio que haces una vez y que sigue funcionando sin ti.</p>
+  <p>Meadows añadía una advertencia: a menudo intuimos dónde está la palanca, pero empujamos en la dirección equivocada. Más abajo tienes su lista completa de lugares donde intervenir.</p>
+  <div class="rule"><b>Regla</b><q>Antes de invertir esfuerzo diario, busca un cambio que puedas hacer una vez y que siga funcionando solo.</q></div>
+ </div>
+ <div>
+  <div class="fig">
+   <svg id="ssv" viewBox="0 0 400 210" role="img" aria-label="Palanca: un empujón pequeño levanta un peso grande"></svg>
+   <div class="ctl"><label for="fulc">Dónde pones el punto de apoyo</label><output id="fulco"></output><input type="range" id="fulc" min="25" max="85" step="1" value="72" data-f="ss"></div>
+  </div>
+  <div class="fig">
+   <h3>Decisiones necesarias en un año</h3>
+   <div class="hb" style="grid-template-columns:minmax(0,1fr)">
+    <div><div class="sm">Decidir cada noche gastar menos: 365 decisiones, cada una puede fallar</div><div class="tr"><i style="width:100%"></i></div></div>
+    <div><div class="sm">Programar una transferencia automática el día de cobro: 1 decisión</div><div class="tr"><i class="r" style="width:4px"></i></div></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="rutinas"><div class="in sec">
+ <div>
+  <h2>Tu rutina, no tu meta, produce los resultados</h2>
+  <p>Una meta es el resultado que quieres. Un sistema es lo que de verdad haces en un día normal. Es fácil confundirlos, pero solo el sistema produce resultados.</p>
+  <p>Piensa en todas las personas que empiezan una dieta. Todas tienen la misma meta: perder peso. Algunas lo consiguen y la mayoría no, así que la meta no puede ser lo que marca la diferencia. La diferencia está en lo que cada una come y hace en un día normal. Tus resultados actuales son una lectura honesta de tu rutina actual, y una meta más ambiciosa no cambia nada hasta que la rutina cambia con ella.</p>
+  <div class="rule"><b>Regla</b><q>Para cada meta, decide qué harás cada día y a qué hora. Después céntrate en hacer eso, no en la meta.</q></div>
+ </div>
+ <div class="fig">
+  <div class="ctl"><label for="days">Días a la semana que cumples la rutina nueva</label><output id="dayso"></output><input type="range" id="days" min="0" max="7" step="1" value="4" data-f="gl"></div>
+  <div class="kpis" id="glk"></div>
+  <svg class="ch" id="glch" height="240" role="img" aria-label="Progreso hacia la meta con rutina cambiada y sin cambiar"></svg>
+  <p class="note">Ilustrativo: misma meta de −8 kg, progreso proporcional a la constancia.</p>
+ </div>
+</div></section>
+
+<section class="band" id="entorno"><div class="in sec">
+ <div>
+  <h2>El entorno fabrica la conducta</h2>
+  <p>Cuando alguien se porta mal, solemos culpar a su carácter y decir que es vago o descuidado. Con más frecuencia, la conducta sale de la situación en la que está. Si pones a otra persona exactamente en el mismo puesto y la misma situación, lo normal es que acabe actuando de forma muy parecida a la anterior.</p>
+  <p>Lo mismo vale para ti. Tiendes a hacer lo que es más fácil de empezar y a saltarte lo que exige muchos pasos. La fuerza de voluntad es una de tus herramientas más débiles. Tu entorno es una de las más fuertes, porque moldea lo que haces todo el día sin que te des cuenta.</p>
+  <div class="rule"><b>Regla</b><q>Haz que lo que quieres hacer sea fácil de empezar, y que lo que quieres evitar sea difícil de alcanzar.</q></div>
+ </div>
+ <div class="fig">
+  <div class="seg" data-k="hab" data-f="fr"><button class="btn" data-v="gui">Tocar la guitarra</button><button class="btn" data-v="gym">Ir al gimnasio</button><button class="btn" data-v="mov">Mirar el móvil en la cama</button></div>
+  <div class="seg"><button class="btn" data-t="env" data-f="fr">Rediseñar el entorno</button></div>
+  <div id="frv" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="band" id="arreglos"><div class="in sec">
+ <div>
+  <h2>Algunos arreglos empeoran el problema</h2>
+  <p>Algunos arreglos hacen que un problema desaparezca por ahora y lo empeoran después. Imagina a alguien que se queda corto de dinero a final de mes y tapa el hueco con la tarjeta de crédito. El mes siguiente empieza con el pago de la tarjeta y los intereses, además de las facturas normales, así que el hueco es mayor y la tarjeta vuelve a salir.</p>
+  <p>Un arreglo así parece correcto porque el alivio llega rápido y el coste llega después, cuando ya cuesta relacionarlo con el arreglo. La señal de alarma es sencilla: necesitas el arreglo más a menudo, o en cantidades mayores, que antes.</p>
+  <p>Compáralo con la solución de fondo, recortar gasto: al principio duele y hasta empeora un poco, porque tarda en hacer efecto. Es otra lección sistémica: muchas soluciones buenas van «peor antes de mejor», y muchas malas, «mejor antes de peor».</p>
+  <div class="rule"><b>Regla</b><q>Antes de usar un arreglo rápido, pregúntate si empeorará el problema más adelante. Si necesitas el mismo arreglo cada vez más a menudo, el arreglo se ha convertido en el problema.</q></div>
+ </div>
+ <div>
+  <div class="fig">
+   <div class="seg" data-k="fx" data-f="fx"><button class="btn" data-v="card">Tapar el hueco con la tarjeta</button><button class="btn" data-v="cut">Recortar 100 € más cada mes, hasta 250 €</button></div>
+   <div class="kpis" id="fxk"></div>
+   <svg class="ch" id="fxch" height="230" role="img" aria-label="Saldo de la tarjeta mes a mes"></svg>
+   <p class="note">Ejemplo: falta 200 € al mes; la tarjeta cobra un 2 % mensual y se paga entera el día de cobro.</p>
+  </div>
+  <div class="fig">
+   <svg viewBox="0 0 380 230" role="img" aria-label="Diagrama del arquetipo de los arreglos que fallan">
+    <text class="t" x="70" y="118" text-anchor="middle">Hueco de dinero</text>
+    <text class="t" x="290" y="34" text-anchor="middle">Pagar con tarjeta</text>
+    <text class="t" x="290" y="212" text-anchor="middle">Cuota e intereses</text>
+    <path d="M90 98Q140 40 224 32" fill="none" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M258 46Q200 110 130 112" fill="none" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <text class="s" x="190" y="130">alivia ya</text>
+    <path d="M300 44V190" fill="none" style="stroke:var(--red)" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M290 110h20M290 118h20" style="stroke:var(--red)" stroke-width="2"/>
+    <text class="s" x="316" y="119">retraso</text>
+    <path d="M226 206Q120 200 78 132" fill="none" style="stroke:var(--red)" stroke-width="2" marker-end="url(#arr)"/>
+    <text class="t" x="170" y="68" style="font-weight:600">E</text>
+    <text class="t" x="196" y="166" style="fill:var(--red);font-weight:600">R</text>
+    <text class="s" x="60" y="224">agranda el hueco</text>
+   </svg>
+   <p class="cap">El bucle E alivia enseguida; el bucle R, con retraso, devuelve el problema más grande.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="holgura"><div class="in sec">
+ <div>
+  <h2>La holgura parece desperdicio hasta que llega el día malo</h2>
+  <p>Un sistema que funciona a plena capacidad no tiene margen para absorber una sorpresa. La capacidad sobrante que mantienes a propósito se llama <b>holgura</b>.</p>
+  <p>Una agenda con todas las horas ocupadas muestra el problema. Funciona el día en que nada sale mal, pero un tren con retraso descuadra todo lo que viene después. La holgura parece desperdicio en un día normal, pero es lo que mantiene las cosas en pie en uno malo. El ahorro y el tiempo libre son holgura, y la gente los recorta primero porque nada se rompe en el momento de recortarlos.</p>
+  <p>Ocurre igual en hospitales, aeropuertos o fábricas: cuando la ocupación se acerca al 100 %, las colas crecen de forma desproporcionada y basta un imprevisto para colapsar el día.</p>
+  <div class="rule"><b>Regla</b><q>Deja sin planificar, a propósito, parte de tu dinero y de tu tiempo, para que una sola sorpresa no lo tumbe todo.</q></div>
+ </div>
+ <div class="fig">
+  <div class="seg"><button class="btn" data-t="slack" data-f="sl">Dejar 15 minutos libres tras cada tarea</button></div>
+  <div class="ctl"><label for="late">Retraso del tren por la mañana</label><output id="lateo"></output><input type="range" id="late" min="0" max="90" step="5" value="40" data-f="sl"></div>
+  <div class="kpis" id="slk"></div>
+  <div id="slv"></div>
+  <div class="tl"><span>8:30</span><span>11:00</span><span>13:30</span><span>16:00</span><span>18:00</span><span>19:30</span></div>
+  <p class="note">Agenda de ejemplo: reunión, informe, llamada, comida, taller y revisión. Sin holgura, el hueco final se llena con correo.</p>
+ </div>
+</div></section>
+
+<section class="band sea" id="casos"><div class="in">
+ <h2>Dos casos resueltos</h2>
+ <p class="lead">Las mismas herramientas, aplicadas de principio a fin a dos situaciones muy comunes.</p>
+ <div class="sec" style="margin-top:28px">
+  <div>
+   <h3>El aumento de sueldo que no cambia nada</h3>
+   <p>Tomás gana 3.000 € al mes y no ahorra nada. Le suben el sueldo a 3.600 € y espera ahorrar los 600 € extra cada mes. Un año después, sigue sin ahorrar nada.</p>
+   <p>Verlo como sistema deja clara la razón. El <b>evento</b> es una cuenta vacía a final de mes. El <b>patrón</b> es que la cuenta se vacía todos los meses, gane lo que gane. La <b>estructura</b> de debajo es un bucle de equilibrio: su gasto sube poco a poco hasta igualar sus ingresos. Cada gasto nuevo parecía asequible cuando lo eligió, así que los 600 € extra se gastaron antes de que se diera cuenta de que habían desaparecido.</p>
+   <p>Ganar más no toca ese bucle. El <b>punto de apalancamiento</b> es el orden en que se mueve su dinero. Si los 600 € van a una cuenta de ahorro automáticamente el día de cobro, antes de que pueda gastarlos, su gasto se asienta alrededor de lo que queda.</p>
+  </div>
+  <div class="fig">
+   <div class="seg"><button class="btn" data-t="auto" data-f="pr">Ahorro automático de 600 € el día de cobro</button></div>
+   <div class="kpis" id="prk"></div>
+   <svg class="ch" id="prch" height="240" role="img" aria-label="Ingresos y gasto de Tomás antes y después de la subida"></svg>
+  </div>
+ </div>
+ <div class="sec">
+  <div>
+   <h3>Ocupada todo el día y nada terminado</h3>
+   <p>Ana es diseñadora, trabaja nueve horas al día y, aun así, acaba cada semana con una larga lista de proyectos a medias. Decide que necesita trabajar más horas.</p>
+   <p>Cada proyecto pasa por cuatro pasos: recibir el encargo, diseñar, conseguir la aprobación del cliente y preparar los archivos finales. Sus pasos llevan más o menos un día cada uno. La aprobación del cliente tarda alrededor de una semana. Mientras espera, empieza otro proyecto, así que el número de proyectos abiertos no deja de crecer, y todos están atascados en el mismo paso.</p>
+   <p>La aprobación es el cuello de botella, y las horas extra de diseño solo hacen más grande la pila que tiene delante. El cambio útil está en la propia aprobación: reserva la llamada de aprobación el mismo día que empieza un proyecto, y no acepta ninguno nuevo mientras haya tres esperando.</p>
+  </div>
+  <div class="fig">
+   <div class="ann"><span>Encargo</span><i style="width:14%"></i><span>Diseño</span><i style="width:14%"></i><span>Aprobación</span><i class="w" style="width:100%">una semana</i><span>Archivos</span><i style="width:14%"></i></div>
+   <div class="seg" style="margin-top:18px"><button class="btn" data-t="hrs" data-f="an">Trabajar 11 horas al día</button><button class="btn" data-t="fix" data-f="an">Arreglar la aprobación</button></div>
+   <div class="kpis" id="ank"></div>
+   <svg class="ch" id="anch" height="220" role="img" aria-label="Proyectos abiertos de Ana semana a semana"></svg>
+   <p class="note">Modelo ilustrativo: sin arreglo, el cliente aprueba unos 1,5 proyectos por semana.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="mapa"><div class="in sec">
+ <div>
+  <h2>Dibuja tu sistema en una página</h2>
+  <p>La mayoría de los sistemas tienen demasiadas conexiones para tenerlas todas en la cabeza a la vez. Dibujarlas en una sola hoja hace que se vean. Toca cada paso para construir el mapa.</p>
+  <ol class="stl" id="steps">
+   <li data-s="1"><button aria-label="Paso 1">1</button><p>En el centro de la página, escribe la cantidad que quieres cambiar, por ejemplo tus ahorros.</p></li>
+   <li data-s="2"><button aria-label="Paso 2">2</button><p>A la izquierda, escribe todo lo que la aumenta. A la derecha, todo lo que la reduce.</p></li>
+   <li data-s="3"><button aria-label="Paso 3">3</button><p>Dibuja una flecha desde cada elemento hacia todo lo que afecta, incluidos los demás elementos de la página.</p></li>
+   <li data-s="4"><button aria-label="Paso 4">4</button><p>Sigue las flechas y marca cualquier camino que vuelva a donde empezó. Esos son tus bucles.</p></li>
+   <li data-s="5"><button aria-label="Paso 5">5</button><p>Rodea el elemento del que salen más flechas. Ahí es donde hay que empezar.</p></li>
+  </ol>
+ </div>
+ <div class="fig">
+  <svg id="map" viewBox="0 0 600 350" role="img" aria-label="Mapa del sistema de ahorro">
+   <g data-n="1"><circle cx="300" cy="165" r="52" style="fill:var(--bg);stroke:var(--ink)" stroke-width="3"/><text class="t" x="300" y="171" text-anchor="middle" style="font-size:22px">Ahorro</text></g>
+   <g data-n="2">
+    <text class="t" x="70" y="76" text-anchor="middle" style="font-size:20px">Sueldo</text>
+    <text class="t" x="80" y="266" text-anchor="middle" style="font-size:20px">Trabajos extra</text>
+    <text class="t" x="520" y="54" text-anchor="middle" style="font-size:20px">Alquiler</text>
+    <text class="t" x="530" y="171" text-anchor="middle" style="font-size:20px">Comer fuera</text>
+    <text class="t" x="520" y="290" text-anchor="middle" style="font-size:20px">Tarjeta</text>
+    <path d="M110 88L250 140" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <path class="lp" d="M130 246L252 190" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M344 136L470 66" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <path class="lp" d="M354 165H462" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <path d="M344 196L474 270" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+   </g>
+   <g data-n="3">
+    <path class="lp" d="M528 182V266" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <text class="s" x="536" y="228">a crédito</text>
+    <path class="lp" d="M486 186Q300 350 132 278" fill="none" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/>
+    <text class="s" x="222" y="338">para pagarlo, más horas extra</text>
+    <path class="lp" d="M478 296Q392 316 334 214" fill="none" style="stroke:var(--red)" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+    <text class="s" x="404" y="322">intereses</text>
+   </g>
+   <g data-n="4"><text class="t" x="420" y="238" style="fill:var(--red)">bucle</text><text class="t" x="196" y="246" style="fill:var(--red)">bucle</text></g>
+   <g data-n="5"><ellipse cx="530" cy="165" rx="76" ry="28" fill="none" style="stroke:var(--red)" stroke-width="3"/></g>
+  </svg>
+  <p class="cap" id="mapc" aria-live="polite"></p>
+ </div>
+</div></section>
+
+<section class="band" id="empujar"><div class="in">
+ <div class="sec">
+  <div>
+   <h2>Cuatro lugares donde empujar, del más débil al más fuerte</h2>
+   <p>No todos los cambios en un sistema valen lo mismo. Estos cuatro tipos de cambio van del más débil al más fuerte. Toca cada escalón.</p>
+   <div id="std" aria-live="polite"></div>
+   <div class="rule"><b>Regla</b><q>Si un cambio ha fallado dos veces, deja de esforzarte más en el mismo nivel. Sube al siguiente nivel, más fuerte, de esta lista.</q></div>
+  </div>
+  <div class="fig">
+   <svg id="stair" viewBox="0 0 420 230" role="group" aria-label="Escalera de cuatro niveles: cantidades, hábitos, reglas y el objetivo"></svg>
+  </div>
+ </div>
+ <h3 style="margin-top:56px">La lista completa de Donella Meadows</h3>
+ <p>En 1999, Meadows publicó <i>Leverage Points: Places to Intervene in a System</i>, doce lugares donde intervenir en un sistema, ordenados de menor a mayor eficacia. Los cuatro escalones de arriba son una versión simplificada; aquí se resalta la parte de la lista que corresponde, aproximadamente, al escalón elegido.</p>
+ <div class="mcols" id="mw"></div>
+</div></section>
+
+<section class="band" id="arquetipos"><div class="in">
+ <h2>Patrones que se repiten en todas partes</h2>
+ <p>Peter Senge popularizó en <i>La quinta disciplina</i> (1990) los <b>arquetipos de sistemas</b>: estructuras de bucles que aparecen una y otra vez en empresas, familias y países. Ya has visto dos, los arreglos que fallan y los límites al crecimiento. Estos son otros cuatro muy frecuentes. Si reconoces el arquetipo, ya sabes dónde suele estar la salida.</p>
+ <p class="sm mute">En cada bucle, R marca un bucle de refuerzo y E uno de equilibrio.</p>
+ <div class="arq" id="arq"></div>
+</div></section>
+
+<section class="band" id="historia"><div class="in">
+ <h2>De dónde viene esta forma de pensar</h2>
+ <p>El pensamiento sistémico reúne ideas de la ingeniería, la biología y la gestión. Estos son sus hitos principales.</p>
+ <div class="tln">
+  <div><b>1948</b><p>Norbert Wiener publica <i>Cibernética</i>: el control y la comunicación mediante bucles de realimentación, en máquinas y en seres vivos.</p></div>
+  <div><b>1956</b><p>Jay Forrester funda la dinámica de sistemas en el MIT y modela empresas como redes de stocks, flujos y retrasos (<i>Industrial Dynamics</i>, 1961).</p></div>
+  <div><b>1968</b><p>Ludwig von Bertalanffy publica <i>Teoría general de sistemas</i>: los mismos principios de organización aparecen en biología, sociedad y tecnología.</p></div>
+  <div><b>1972</b><p><i>Los límites del crecimiento</i>, de Meadows, Meadows, Randers y Behrens, simula el planeta entero con dinámica de sistemas para el Club de Roma.</p></div>
+  <div><b>1984</b><p>Eliyahu Goldratt publica <i>La meta</i> y da a conocer la teoría de las restricciones: todo sistema rinde lo que su cuello de botella.</p></div>
+  <div><b>1990</b><p>Peter Senge publica <i>La quinta disciplina</i>, que convierte el pensamiento sistémico en la base de las «organizaciones que aprenden».</p></div>
+  <div><b>1999</b><p>Donella Meadows publica su lista de doce puntos de apalancamiento para intervenir en un sistema.</p></div>
+  <div><b>2008</b><p>Sale, de forma póstuma, <i>Thinking in Systems</i>, de Meadows, hoy la introducción de referencia a la disciplina.</p></div>
+ </div>
+</div></section>
+
+<section class="band sea" id="reglas"><div class="in">
+ <h2>Las reglas, en una hoja</h2>
+ <p>Marca las que ya aplicas. Las marcas se guardan solo en este navegador.</p>
+ <div class="kpis"><div class="red"><small>Aplicadas</small><span id="rln">0 de 14</span></div></div>
+ <div class="prog"><i id="rlp" style="width:0"></i></div>
+ <div class="seg"><button class="btn" id="rlc">Copiar las reglas</button><span id="rlm" class="sm mute" aria-live="polite" style="align-self:center"></span></div>
+ <ol class="rl" id="rl"></ol>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+ <h3>Fuentes</h3>
+ <ul>
+  <li>Documento base del proyecto: <i>How to Use Systems Thinking to Win at Life</i> (ocho páginas con los diecisiete apartados, reglas y ejemplos que sigue esta guía).</li>
+  <li>Donella H. Meadows, <i>Thinking in Systems: A Primer</i>, Chelsea Green, 2008.</li>
+  <li>Donella H. Meadows, <a href="https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/"><i>Leverage Points: Places to Intervene in a System</i></a>, Sustainability Institute, 1999.</li>
+  <li>The Donella Meadows Project, <a href="https://donellameadows.org/systems-thinking-resources">The Iceberg Model</a>.</li>
+  <li>Peter M. Senge, <i>La quinta disciplina</i> (<i>The Fifth Discipline</i>), 1990.</li>
+  <li>Eliyahu M. Goldratt, <i>La meta</i> (<i>The Goal</i>), 1984.</li>
+  <li>Jay W. Forrester, <i>Industrial Dynamics</i>, MIT Press, 1961.</li>
+  <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Twelve_leverage_points">Twelve leverage points</a>.</li>
+ </ul>
+ <p class="note">Los simuladores usan modelos sencillos y cifras de ejemplo para mostrar la forma de cada comportamiento, no para predecir valores reales.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const nf=new Intl.NumberFormat('es-ES',{maximumFractionDigits:0,useGrouping:'always'});
+const f0=n=>nf.format(Math.round(n)),eur=n=>f0(n)+' €';
+const f1=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1});
+const hm=x=>{let h=Math.floor(x),m=Math.round((x-h)*60);if(m===60){h++;m=0}return h+':'+String(m).padStart(2,'0')};
+const V=id=>+document.getElementById(id).value;
+const out=(id,t)=>{const o=document.getElementById(id);if(o)o.textContent=t};
+const kp=a=>a.map(([l,v,r])=>`<div class="${r?'red':''}"><small>${l}</small><span>${v}</span></div>`).join('');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const S={v:{},case:'din',layer:'ev',sys:'pieza',cm:'ah',hire:false,fx:'card',slack:false,auto:false,hrs:false,fix:false,step:'3',stair:1,hab:'gui',env:false,sd:'1',k:[40,40,15,40,40],km:'',tm:24};
+const D={};
+
+function plot(svg,o){
+ const W=Math.max(260,svg.clientWidth||600),H=o.h||+svg.getAttribute('height')||240,m={l:o.l??50,r:14,t:20,b:30};
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const n=o.n,X=i=>m.l+i/(n-1)*(W-m.l-m.r),Y=v=>m.t+(1-(v-o.y0)/(o.y1-o.y0))*(H-m.t-m.b);
+ let s='';
+ (o.bands||[]).forEach(b=>s+=`<rect class="bd" x="${X(b[0])}" y="${m.t}" width="${Math.max(1,X(b[1])-X(b[0]))}" height="${H-m.t-m.b}"/>`);
+ if(o.pre)s+=o.pre(X,Y,W,H,m);
+ (o.yt||[]).forEach(v=>s+=`<text class="s" x="${m.l-7}" y="${Y(v)+4}" text-anchor="end">${o.fy?o.fy(v):v}</text>`);
+ (o.refs||[]).forEach(r=>s+=`<line class="ref" x1="${m.l}" x2="${W-m.r}" y1="${Y(r.y)}" y2="${Y(r.y)}"/>`+(r.t?`<text class="t" x="${m.l+8}" y="${Y(r.y)-7}" style="fill:var(--red)">${r.t}</text>`:''));
+ o.series.forEach(se=>{
+  let d='',pen=false;se.d.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+  if(se.f&&d)s+=`<path d="${d}V${Y(o.y0)}H${X(0)}Z" fill="${se.f}"/>`;
+  s+=`<path class="ln ${se.c||''}" d="${d}"/>`;
+  if(se.t){let i=se.ti??se.d.length-1;while(i>0&&se.d[i]==null)i--;if(se.d[i]!=null)s+=`<text class="t" x="${X(i)+(se.dx||0)}" y="${Y(se.d[i])+(se.dy??-10)}" text-anchor="${se.a||'end'}">${se.t}</text>`}
+ });
+ s+=`<path class="ax" d="M${m.l} ${m.t-8}V${H-m.b}H${W-m.r}"/>`;
+ (o.xl||[]).forEach(([i,t,a])=>s+=`<text class="s" x="${X(i)}" y="${H-10}" text-anchor="${a||'middle'}">${t}</text>`);
+ if(o.post)s+=o.post(X,Y,W,H,m);
+ svg.innerHTML=s;
+}
+
+/* ---------- iceberg ---------- */
+const CASES={
+ din:{ev:'Te quedas sin dinero tres días antes de cobrar. Pides un adelanto o tiras de la tarjeta, y listo.',pa:'Pasa casi todos los meses, y no depende de cuánto ganes: cuando te subieron el sueldo, siguió pasando.',es:'Todo el dinero entra en una sola cuenta y se gasta según llega. El ahorro es «lo que sobre», y nunca sobra nada.',mm:'«Ahorraré cuando gane más.» «Si está en la cuenta, se puede gastar.»'},
+ tar:{ev:'Llegas veinte minutos tarde a la reunión del lunes.',pa:'Llegas tarde a casi todo lo que empieza justo después de otra cosa, y sobre todo los lunes.',es:'Reuniones pegadas unas a otras sin tiempo para desplazarte, el domingo te acuestas tarde y nada en la agenda absorbe un imprevisto.',mm:'«Un hueco libre en la agenda es tiempo perdido.» «Estar ocupado es ser productivo.»'},
+ eq:{ev:'Se va otra persona valiosa del equipo.',pa:'La mitad de las bajas se producen durante el primer año, y casi siempre en el mismo departamento.',es:'La incorporación es apresurada: sin mentor, sin formación y con objetivos completos desde la primera semana.',mm:'«La gente buena aprende sola.» «Formar a alguien es tiempo que no se factura.»'}};
+const LAY={ev:{n:'Evento',q:'¿Qué ha pasado?',r:'Respuesta típica: reaccionar y apagar el fuego.',lv:1},
+ pa:{n:'Patrón',q:'¿Qué lleva tiempo pasando? ¿Cada cuánto?',r:'Respuesta típica: anticipar y prepararte para la próxima vez.',lv:2},
+ es:{n:'Estructura',q:'¿Qué hace que el patrón se repita?',r:'Respuesta típica: rediseñar hábitos, reglas y conexiones.',lv:3},
+ mm:{n:'Modelo mental',q:'¿Qué creencias sostienen esa estructura?',r:'Respuesta típica: replantear lo que das por hecho.',lv:4}};
+D.ice=()=>{
+ $$('#ice .ly').forEach(g=>{const on=g.dataset.l===S.layer;g.classList.toggle('on',on);g.setAttribute('aria-pressed',on)});
+ $$('#ice text[data-l]').forEach(t=>t.classList.toggle('on',t.dataset.l===S.layer&&t.dataset.l!=='ev'));
+ const L=LAY[S.layer];
+ $('#iced').innerHTML=`<h3>${L.n}</h3><p class="q">${L.q}</p><p>${CASES[S.case][S.layer]}</p><div class="lev"><span>Apalancamiento</span><i>${[1,2,3,4].map(i=>`<b class="${i<=L.lv?'f':''}"></b>`).join('')}</i></div><p class="sm mute" style="margin:0">${L.r}</p>`;
+};
+$$('#ice .ly').forEach(g=>{const f=()=>{S.layer=g.dataset.l;D.ice()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+$('#effort').innerHTML=[['Evento',85,10],['Patrón',35,30],['Estructura',14,70],['Modelo mental',5,100]].map(([n,a,b])=>`<span>${n}</span><div class="tr"><i style="width:${a}%"></i><i class="r" style="width:${b}%"></i></div>`).join('');
+$('#infl').innerHTML=[['Elementos','jugadores, balón, campo',22],['Interconexiones','reglas, tácticas, pases',58],['Propósito','ganar el partido',100]].map(([n,e,w])=>`<span><b>${n}</b><br><span class="mute">${e}</span></span><div class="tr"><i class="r" style="width:${w}%"></i></div>`).join('');
+
+/* ---------- system ---------- */
+const SYSC={pieza:'Cambias un jugador por otro. Las conexiones y el propósito siguen iguales, así que el nuevo pronto juega como el anterior. En el montón, cambiar un grano tampoco cambia nada, pero por otro motivo: los granos no se relacionan.',
+ conex:'Mismas piezas, conexiones distintas: ahora es otro sistema y se comporta de otra manera. En el montón, reordenar los granos sigue dando un montón.',
+ prop:'Mismo equipo y mismas reglas, pero otro propósito: jugar para pasarlo bien en lugar de para ganar lo reorganiza todo, desde los entrenamientos hasta quién juega.'};
+D.sys=()=>{
+ let s='';
+ for(let k=0;k<5;k++)for(let j=0;j<5-k;j++){const x=110+(j-(4-k)/2)*19,y=186-k*17;s+=`<circle cx="${x}" cy="${y}" r="9" style="fill:${S.sys==='pieza'&&k===2&&j===1?'var(--red)':'var(--bg)'};stroke:var(--ink)" stroke-width="1.8"/>`}
+ s+=`<path d="M40 197H180" style="stroke:var(--ink)" stroke-width="2"/><text class="t" x="110" y="232" text-anchor="middle">Un montón</text>`;
+ const c=[330,140],P=[-90,-18,54,126,198].map(a=>[c[0]+60*Math.cos(a*Math.PI/180),c[1]+60*Math.sin(a*Math.PI/180)]);
+ const E=S.sys==='conex'?[[0,2],[2,4],[4,1],[1,3],[3,0]]:[[0,1],[1,2],[2,3],[3,4],[4,0],[5,0],[5,1],[5,2],[5,3],[5,4]];
+ const N=[...P,c];
+ E.forEach(([a,b])=>s+=`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}" style="stroke:var(--red)" stroke-width="2"/>`);
+ N.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="11" style="fill:${S.sys==='pieza'&&i===1?'url(#hx)':'var(--bg)'};stroke:${S.sys==='pieza'&&i===1?'var(--red)':'var(--ink)'}" stroke-width="2"/>`);
+ s+=`<path d="M330 66V30" style="stroke:var(--ink)" stroke-width="2" marker-end="url(#ar)"/><text class="t" x="342" y="30">${S.sys==='prop'?'Propósito: pasarlo bien':'Propósito: ganar'}</text><text class="t" x="330" y="232" text-anchor="middle">Un sistema</text>`;
+ $('#sysv').innerHTML=s;out('sysc',SYSC[S.sys]);
+};
+
+/* ---------- bathtub ---------- */
+let tT=0;
+D.tub=()=>{
+ const a=V('tin'),b=V('tout'),st=3000,n=25,d=[];let x=st;
+ for(let i=0;i<n;i++){d.push(x);x=Math.max(0,x+a-b)}
+ const mo=Math.min(S.tm,24),lv=d[mo],fr=Math.min(1,lv/14000),wy=226-fr*94;
+ out('tino',eur(a));out('touto',eur(b));
+ $('#water').setAttribute('y',wy);$('#wave').setAttribute('transform',`translate(0 ${wy})`);
+ $('#tubv').textContent=eur(lv);
+ $('#fin').setAttribute('stroke-width',a?1.5+a/130:0);$('#fin').setAttribute('y2',Math.max(90,wy-10));
+ $('#fout').setAttribute('stroke-width',b?1.5+b/130:0);
+ const net=a-b;
+ $('#tubk').innerHTML=kp([['Flujo neto al mes',(net>0?'+':net<0?'−':'')+eur(Math.abs(net)),1],['Stock en el mes '+mo,eur(lv)],['Lo que mueve un mes',lv?f1(Math.abs(net)/lv*100)+' %':'—']]);
+ const top=Math.max(6000,...d)*1.12;
+ plot($('#tubch'),{n,y0:0,y1:top,yt:[0,Math.round(top/2/1000)*1000],fy:v=>f0(v/1000)+' k€',series:[{d:d.map((v,i)=>i<=mo?v:null),t:'Stock'}],xl:[[0,'Hoy','start'],[12,'1 año'],[24,'2 años','end']]});
+};
+$('#tplay').addEventListener('click',()=>{clearInterval(tT);if(RM){S.tm=24;D.tub();return}S.tm=0;D.tub();tT=setInterval(()=>{S.tm++;D.tub();if(S.tm>=24)clearInterval(tT)},140)});
+
+/* ---------- compound ---------- */
+D.comp=()=>{
+ const r=V('rate')/100,ah=S.cm==='ah',P=ah?10000:3000,N=ah?30:10,c=[],l=[];
+ for(let y=0;y<=N;y++){c.push(P*(1+r)**y);l.push(P*(1+r*y))}
+ out('rateo',V('rate')+' %');
+ const L=ah?['Ahorro','Intereses','Suma mayor']:['Deuda','Intereses impagados','Deuda mayor'];
+ out('l1',L[0]);out('l2',L[1]);out('l3',L[2]);
+ $('#loopd').style.animationDuration=(1.2/(r*4+.05)).toFixed(2)+'s';
+ $('#compk').innerHTML=kp([['Se duplica cada','≈ '+f1(72/V('rate'))+' años',1],[`Tras ${N} años`,eur(c[N])],['Sin interés compuesto',eur(l[N])]]);
+ const top=c[N]*1.1;
+ plot($('#compch'),{n:N+1,y0:0,y1:top,yt:[0,top/2,top].map(v=>v),fy:v=>f0(v/1000)+' k€',l:60,series:[{d:l,c:'g',t:'Crecimiento lineal',dy:22},{d:c,c:'rs',t:ah?'Ahorro con interés compuesto':'Deuda con intereses sobre intereses'}],xl:[[0,'Hoy','start'],[N,N+' años','end']]});
+};
+
+/* ---------- thermostat ---------- */
+D.th=()=>{
+ const S0=V('set'),d=V('dly'),N=180,T=[15],on=[];let h=false;
+ for(let t=0;t<N-1;t++){const sv=T[Math.max(0,t-d)];if(sv<S0-.3)h=true;else if(sv>S0+.3)h=false;on.push(h);const x=T[t];T.push(x+(h?.4:0)-(x-8)*.02)}
+ const bands=[];let st=-1;on.forEach((v,i)=>{if(v&&st<0)st=i;if(!v&&st>=0){bands.push([st,i]);st=-1}});if(st>=0)bands.push([st,N-1]);
+ const tail=T.slice(90),amp=(Math.max(...tail)-Math.min(...tail))/2;
+ out('seto',S0+' °C');out('dlyo',d+' min');
+ $('#thk').innerHTML=kp([['Oscilación','± '+f1(amp)+' °C',1],['Máxima alcanzada',f1(Math.max(...tail))+' °C']]);
+ plot($('#thch'),{n:N,y0:12,y1:30,yt:[15,20,25,30],fy:v=>v+'°',bands,refs:[{y:S0,t:'Consigna, '+S0+' °C'}],series:[{d:T,t:'Temperatura',dy:-12}],xl:[[0,'0 min','start'],[90,'90 min'],[N-1,'180 min','end']],
+  post:(X,Y)=>bands.length?`<text class="s" x="${X(bands[0][0])+6}" y="${Y(12.8)}" style="fill:var(--red)">calefacción encendida</text>`:''});
+};
+
+/* ---------- shower ---------- */
+const SH={run:false,t:0,q:[],w:15,tap:[],h:[],ok:0,id:0};
+const dl=()=>({'0':0,'1':15,'3':30})[S.sd];
+const shDraw=()=>{
+ plot($('#shch'),{n:200,y0:10,y1:62,yt:[15,38,60],fy:v=>v+'°',l:44,
+  pre:(X,Y,W,H,m)=>`<rect class="bd" x="${m.l}" y="${Y(40)}" width="${W-m.l-m.r}" height="${Y(36)-Y(40)}"/><text class="s" x="${W-m.r-4}" y="${Y(40)-5}" text-anchor="end" style="fill:var(--red)">zona cómoda</text>`,
+  series:[{d:SH.tap,c:'r',t:SH.tap.length>20?'Lo que pides al grifo':'',dy:-10},{d:SH.h,t:SH.h.length>20?'Agua en la cabeza':'',dy:18}],xl:[[0,'0 s','start'],[199,'20 s','end']]});
+ const w=SH.w;out('shtmp',Math.round(w)+' °C');$('#shm').style.left=((Math.min(62,Math.max(10,w))-10)/52*100)+'%';
+};
+const shStatus=()=>{const w=SH.w;return w>45?'¡Quema!':w>40?'Demasiado caliente':w>=36?'Perfecta':w>=30?'Templada, aún fría':'Fría'};
+D.shv=()=>out('tapo',V('tap')+' %');
+D.shr=()=>{clearInterval(SH.id);Object.assign(SH,{run:false,t:0,q:[],w:15,tap:[],h:[],ok:0});$('#shgo').textContent='Abrir la ducha';out('shs','Pulsa «Abrir la ducha»');shDraw()};
+$('#shgo').addEventListener('click',()=>{
+ D.shr();SH.run=true;$('#shgo').textContent='Volver a empezar';$('#tap').focus();
+ SH.id=setInterval(()=>{
+  const tapT=15+V('tap')*.45;SH.q.push(tapT);const src=SH.q[SH.q.length-1-dl()]??15;
+  SH.w+=(src-SH.w)*.35;SH.tap.push(tapT);SH.h.push(SH.w);SH.t++;
+  if(SH.w>=36&&SH.w<=40)SH.ok++;
+  out('shs',shStatus()+' · '+f1(SH.ok/10)+' s en la zona');
+  shDraw();
+  if(SH.t>=200){clearInterval(SH.id);SH.run=false;out('shs',`Fin: ${f1(SH.ok/10)} s de 20 en la zona cómoda`)}
+ },100);
+});
+
+/* ---------- limits ---------- */
+D.lg=()=>{
+ const h=V('hw'),rr=x=>.17+(x-40)/40*.28,K=S.hire?180:100,N=48;
+ const run=(r,K)=>{const a=[4];for(let t=1;t<N;t++){const x=a[t-1];a.push(x+r*x*(1-x/K))}return a};
+ const cur=run(rr(h),K),gh=run(rr(40),K),reach=a=>{const i=a.findIndex(v=>v>=.95*K);return i<0?'después del mes 48':'en el mes '+i},mid=a=>Math.max(1,a.findIndex(v=>v>=K/2));
+ out('hwo',h+' h');
+ $('#lgk').innerHTML=kp([['Techo',K+' clientes',1],[`Con ${h} h llegas al techo`,reach(cur)],['Con 40 h',reach(gh)]]);
+ plot($('#lgch'),{n:N,y0:0,y1:200,yt:[0,100,200],refs:[{y:K,t:S.hire?'Límite: un equipo de dos':'Límite: las horas de la dueña'}],
+  series:[{d:gh,c:'g',t:'Con 40 h',ti:mid(gh),a:'start',dx:10,dy:6},{d:cur,t:h+' h a la semana',ti:mid(cur),a:'end',dx:-10,dy:-4}],xl:[[0,'Mes 0','start'],[24,'2 años'],[N-1,'4 años','end']]});
+};
+
+/* ---------- kitchen ---------- */
+const KN=['Comandas','Preparación','Parrilla','Emplatado','Sala'];
+D.kit=()=>{
+ const k=S.k,mn=Math.min(...k),bi=k.indexOf(mn);
+ $('#kit').innerHTML=k.map((c,i)=>`<div class="krow${i===bi?' bn':''}"><span>${KN[i]}</span><div class="kb"><i style="width:${c/60*100}%"></i><em style="left:${mn/60*100}%"></em></div><b>${c}</b><button class="btn sq" data-i="${i}" data-d="-5" aria-label="Quitar 5 a ${KN[i]}">−5</button><button class="btn sq" data-i="${i}" data-d="5" aria-label="Sumar 5 a ${KN[i]}">+5</button></div>`).join('');
+ out('kitv',mn+' platos por hora');
+ const up=bi>0?Math.min(...k.slice(0,bi)):mn,q=up-mn;
+ out('kitm',(S.km?S.km+' ':'')+(q>0?`Delante de ${KN[bi].toLowerCase()} se acumulan ${q} platos más cada hora.`:`El cuello de botella es ${KN[bi].toLowerCase()}.`));
+};
+$('#kit').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-i]');if(!b)return;
+ const i=+b.dataset.i,dd=+b.dataset.d,before=Math.min(...S.k);
+ S.k[i]=Math.max(5,Math.min(60,S.k[i]+dd));const ch=Math.min(...S.k)-before;
+ S.km=`Has cambiado ${KN[i].toLowerCase()} en ${dd>0?'+':''}${dd}: la cocina sirve ${ch>0?'+':ch<0?'−':''}${Math.abs(ch)} platos por hora.`;
+ D.kit();$(`#kit button[data-i="${i}"][data-d="${dd}"]`).focus();
+});
+$('#kitr').addEventListener('click',()=>{S.k=[40,40,15,40,40];S.km='';D.kit()});
+
+/* ---------- seesaw ---------- */
+D.ss=()=>{
+ const f=V('fulc')/100,px=40+f*320,ratio=(px-40)/(360-px),tn=.085,yl=150+(px-40)*tn,yr=150-(360-px)*tn,bs=Math.min(78,14+16*Math.sqrt(ratio));
+ const bx=330,by=150-(bx-px)*tn;
+ $('#ssv').innerHTML=`<path d="M20 186H380" style="stroke:var(--ink)" stroke-width="2"/>
+ <path d="M${px} 152L${px-18} 186H${px+18}Z" style="fill:var(--bg);stroke:var(--ink)" stroke-width="2.5"/>
+ <line x1="40" y1="${yl}" x2="360" y2="${yr}" style="stroke:var(--ink)" stroke-width="7" stroke-linecap="round"/>
+ <g transform="rotate(${-Math.atan(tn)*180/Math.PI} ${bx} ${by})"><rect x="${bx-bs/2}" y="${by-bs-4}" width="${bs}" height="${bs}" style="fill:url(#hx);stroke:var(--ink)" stroke-width="2.5"/></g>
+ <path d="M52 ${yl-62}V${yl-12}" style="stroke:var(--ink)" stroke-width="2.5" marker-end="url(#ar)"/>
+ <text class="t" x="62" y="${yl-50}">Empujón pequeño</text>
+ <text class="t" x="${bx}" y="${by-bs-14}" text-anchor="middle">Resultado grande</text>`;
+ out('fulco','levanta '+f1(ratio)+' veces el empujón');
+};
+
+/* ---------- goals ---------- */
+D.gl=()=>{
+ const d=V('days'),N=13,goal=8,y=[],fl=[];
+ for(let m=0;m<N;m++){y.push(Math.min(goal,m*d/7*1.2));fl.push(m*.04)}
+ const r=y.findIndex(v=>v>=goal);
+ out('dayso',d+(d===1?' día':' días'));
+ $('#glk').innerHTML=kp([['Llegas a la meta',r<0?'no en un año':'en el mes '+r,1],['Sin cambiar la rutina','nunca']]);
+ plot($('#glch'),{n:N,y0:0,y1:9.5,yt:[0,4,8],fy:v=>v?'−'+v+' kg':'0 kg',l:54,refs:[{y:goal,t:'La misma meta para todos'}],series:[{d:fl,c:'r',t:'Rutina sin cambios',dy:-10},{d:y,t:'Rutina cambiada',ti:6,a:'end',dx:-6,dy:-14}],xl:[[0,'Hoy','start'],[6,'6 meses'],[12,'1 año','end']]});
+};
+
+/* ---------- friction ---------- */
+const HAB={gui:{w:1,a:['Abrir el armario','Sacar la funda','Abrir la funda','Afinar','Buscar la púa','Buscar la partitura'],b:['Coger la guitarra del soporte, junto al sofá']},
+ gym:{w:1,a:['Buscar ropa limpia','Encontrar las zapatillas','Preparar la bolsa','Llenar la botella','Decidir a qué hora ir','Salir de casa'],b:['Coger la bolsa que dejaste preparada junto a la puerta']},
+ mov:{w:0,a:['Alargar la mano hacia la mesilla'],b:['Levantarte','Encender la luz','Ir a la cocina','Desenchufarlo','Volver a la cama']}};
+D.fr=()=>{
+ const h=HAB[S.hab],st=S.env?h.b:h.a,easy=st.length<=1,done=h.w?easy:easy;
+ const v=h.w?(easy?'Un solo paso: lo empezarás mucho más a menudo.':`${st.length} pasos antes de empezar: casi siempre te lo saltarás.`):(easy?'Un solo paso: lo harás sin darte cuenta.':`${st.length} pasos: casi siempre te quedarás en la cama sin él.`);
+ $('#frv').innerHTML=`<p class="sm mute" style="margin:0">${h.w?'Algo que quieres hacer más':'Algo que quieres evitar'}</p><div class="chain" aria-hidden="true"><span class="dot"></span>${st.map(()=>'<span class="ar"></span>').join('')}<span class="bx ${done?'on':''}"></span></div><ol class="steps">${st.map(s=>`<li>${s}</li>`).join('')}</ol><p class="verdict">${v}</p>`;
+};
+
+/* ---------- fixes that fail ---------- */
+D.fx=()=>{
+ const card=S.fx==='card',g=[];let p=0;
+ for(let m=0;m<12;m++){const base=card?200:200-Math.min(250,100*m);const v=Math.max(0,base+p*1.02);g.push(v);p=v}
+ const d=[];g.forEach(v=>{for(let j=0;j<8;j++)d.push(v*j/7)});d.push(0);
+ const pk=g.indexOf(Math.max(...g));
+ $('#fxk').innerHTML=kp([['Hueco del mes 12',eur(g[11]),1],['Peor mes','mes '+(pk+1)+', '+eur(g[pk])]]);
+ plot($('#fxch'),{n:d.length,y0:0,y1:3000,yt:[0,1500,3000],fy:v=>f0(v)+' €',l:62,series:[{d,c:'rs',f:'url(#hx)',t:card?'El hueco crece':'Peor antes de mejor',ti:card?95:Math.min(95,pk*8+7),a:card?'end':'start',dx:card?0:6}],xl:[[0,'Mes 1','start'],[48,'Mes 7'],[96,'Mes 12','end']]});
+};
+
+/* ---------- slack ---------- */
+const TK=[['Reunión',1],['Informe',2],['Llamada',.5],['Comida',1],['Taller',1.5],['Revisión',1.5]];
+D.sl=()=>{
+ const late=V('late')/60,buf=S.slack?.25:0,plan=[];let t=9;
+ TK.forEach(([n,d])=>{plan.push({n,s:t,e:t+d});t+=d+buf});
+ if(!S.slack)plan.push({n:'Correo',s:t,e:18});
+ let end=9+late;const real=plan.map(p=>{const s=Math.max(p.s,end),e=s+(p.e-p.s);end=e;return{...p,s,e,lt:s-p.s}});
+ const L=x=>((x-8.5)/11*100).toFixed(2)+'%',Wd=(a,b)=>((b-a)/11*100).toFixed(2)+'%';
+ const blk=(p,c)=>`<div class="${c}" style="left:${L(p.s)};width:${Wd(p.s,p.e)}" title="${p.n} ${hm(p.s)}–${hm(p.e)}">${p.n}</div>`;
+ const endLine=`<div class="end" style="left:${L(18)}"></div>`;
+ const aff=real.filter(p=>p.lt>.01).length;
+ out('lateo',V('late')+' min');
+ $('#slk').innerHTML=kp([['Terminas a las',hm(end),end>18.01],['Tareas que se retrasan',aff+' de '+real.length]]);
+ $('#slv').innerHTML=`<div class="rlab">Plan</div><div class="trk">${plan.map(p=>blk(p,'p')).join('')}${endLine}</div><div class="rlab">Lo que pasa</div><div class="trk">${late>0?`<div class="dl" style="left:${L(9)};width:${Wd(9,9+late)}" title="Tren con retraso"></div>`:''}${real.map(p=>blk(p,p.e>18.01?'ov':p.lt>.01?'lt':'ok')).join('')}${endLine}</div>`;
+};
+
+/* ---------- pay rise ---------- */
+D.pr=()=>{
+ const N=16,inc=[],sp=[];let s=3000;
+ for(let m=0;m<N;m++){const I=m<3?3000:3600;inc.push(I);const tg=I-(S.auto&&m>=3?600:0);if(m>=3)s+=(tg-s)*.45;sp.push(s)}
+ $('#prk').innerHTML=kp([['Ahorro mensual un año después',eur(inc[N-1]-sp[N-1]),1],['Gasto mensual',eur(sp[N-1])]]);
+ plot($('#prch'),{n:N,y0:2700,y1:3850,yt:[3000,3600],fy:v=>f0(v)+' €',l:64,series:[{d:inc,t:'Ingresos',ti:6,dy:-12},{d:sp,c:'r',t:'Gasto',ti:N-1,dy:S.auto?-12:24}],xl:[[3,'Subida'],[N-1,'Un año después','end']]});
+};
+
+/* ---------- anna ---------- */
+D.an=()=>{
+ const st=S.hrs?3:2,o=[2];let open=2,done=0;
+ for(let w=1;w<=10;w++){if(S.fix){done+=Math.min(st,3);open=3}else{open+=st-1.5;done+=1.5}o.push(open)}
+ $('#ank').innerHTML=kp([['Abiertos en la semana 10',f1(o[10]),1],['Terminados en 10 semanas',f0(done)]]);
+ plot($('#anch'),{n:11,y0:0,y1:20,yt:[0,10,20],refs:S.fix?[{y:3,t:'Nunca más de 3 esperando'}]:[],series:[{d:o,t:'Proyectos abiertos',dy:-10}],xl:[[0,'Semana 0','start'],[5,'Semana 5'],[10,'Semana 10','end']]});
+};
+
+/* ---------- map ---------- */
+const MAPC=['','Empieza por lo que quieres cambiar: un stock.','Lo que entra a la izquierda, lo que sale a la derecha.','Las flechas entre elementos revelan lo que no se ve en una lista.','Dos bucles: comer fuera lleva a la tarjeta, cuyos intereses vuelven a restar ahorro; y obliga a hacer más horas extra.','«Comer fuera» es el elemento del que salen más flechas (sin contar el propio ahorro, que no se puede tocar directamente). Empieza por ahí.'];
+D.mp=()=>{
+ const n=+S.step;$$('#map [data-n]').forEach(el=>el.style.opacity=+el.dataset.n<=n?1:.08);
+ $('#map').classList.toggle('l4',n>=4);
+ $$('#steps li').forEach(li=>{const on=+li.dataset.s<=n;li.classList.toggle('on',on);li.querySelector('button').setAttribute('aria-pressed',+li.dataset.s===n)});
+ out('mapc',MAPC[n]);
+};
+$$('#steps li').forEach(li=>li.addEventListener('click',()=>{S.step=li.dataset.s;D.mp()}));
+
+/* ---------- stairs + Meadows ---------- */
+const ST=[{n:'Cantidades',d:'Hacer un poco más o un poco menos de algo. Es donde va la mayor parte del esfuerzo, y el sistema suele absorberlo.',e:'«Este mes gastaré 50 € menos en restaurantes.»',m:[12,11]},
+ {n:'Hábitos',d:'Lo que haces cada día sin decidirlo. Un hábito cambia un flujo para siempre, así que el nivel sigue moviéndose aunque dejes de prestarle atención.',e:'Llevar comida de casa al trabajo cuatro días por semana.',m:[10,9,8,7,6]},
+ {n:'Reglas',d:'Decisiones que tomas una vez, por adelantado, para no tener que volver a tomarlas. Una regla como «nada de móvil en el dormitorio» elimina por completo la decisión diaria.',e:'«Toda compra de más de 100 € espera 48 horas.»',m:[5,4]},
+ {n:'El objetivo',d:'Lo que el sistema entero intenta conseguir. Quien trabaja para parecer ocupado y quien trabaja para terminar cosas organizan su día de forma completamente distinta.',e:'Pasar de «llegar a fin de mes» a «tener seis meses de colchón».',m:[3,2,1]}];
+const MW=[[12,'Constantes, parámetros y números','Subvenciones, impuestos, estándares; o gastar 50 € menos al mes. Lo más visible y lo que menos cambia.'],
+ [11,'Tamaño de los colchones frente a sus flujos','Un fondo de emergencia de tres meses de gastos estabiliza todo lo demás.'],
+ [10,'Estructura física de stocks y flujos','Dónde vives respecto a tu trabajo, la red de transporte: potente, pero lenta y cara de cambiar.'],
+ [9,'Duración de los retrasos','Ver tus gastos el mismo día y no a fin de mes.'],
+ [8,'Fuerza de los bucles de equilibrio','Una alerta del banco cuando el saldo baja de 500 €.'],
+ [7,'Ganancia de los bucles de refuerzo','Pagar primero la deuda con el interés más alto para frenar su bola de nieve.'],
+ [6,'Estructura de los flujos de información','Meadows cita casas holandesas con el contador de la luz a la vista en la entrada: consumían un tercio menos.'],
+ [5,'Reglas del sistema','Incentivos, castigos, límites: «ninguna compra grande sin esperar 48 horas».'],
+ [4,'Poder de cambiar o autoorganizar la estructura','Aprender una habilidad nueva que te abre fuentes de ingresos que antes no existían.'],
+ [3,'Objetivos del sistema','Trabajar para terminar, no para parecer ocupado.'],
+ [2,'El paradigma del que nace el sistema','Pasar de «el ahorro es lo que sobra» a «el ahorro es lo primero que se paga».'],
+ [1,'El poder de trascender paradigmas','Saber que ningún modelo mental es la verdad, y poder cambiar de uno a otro.']];
+D.st=()=>{
+ const i=S.stair;
+ $('#stair').innerHTML=ST.map((s,k)=>`<g data-i="${k}" tabindex="0" role="button" aria-label="${s.n}" aria-pressed="${k===i}" class="${k===i?'on':''}"><rect x="${16+k*98}" y="${206-(k+1)*44}" width="98" height="${(k+1)*44}"/><text class="t" x="${65+k*98}" y="${196-(k+1)*44}" text-anchor="middle" style="font-size:18px;${k===i?'fill:var(--red)':''}">${s.n}</text></g>`).join('')+`<path d="M8 206H412" style="stroke:var(--ink)" stroke-width="2"/><text class="s" x="16" y="224">más débil</text><text class="s" x="408" y="224" text-anchor="end">más fuerte</text>`;
+ $('#std').innerHTML=`<h3>${ST[i].n}</h3><p>${ST[i].d}</p><p class="cap" style="margin-top:0">Ejemplo: ${ST[i].e}</p>`;
+ $('#mw').innerHTML=MW.map(([n,t,e])=>`<div class="mr ${ST[i].m.includes(n)?'':'dim'}"><b>${n}</b><div><div class="bar" style="width:${(13-n)/12*100}%"></div><strong>${t}</strong><span>${e}</span></div></div>`).join('');
+ $$('#stair g').forEach(g=>{const f=()=>{S.stair=+g.dataset.i;D.st();$(`#stair g[data-i="${S.stair}"]`).focus()};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+};
+
+/* ---------- archetypes ---------- */
+const AQ=[{n:'Desplazamiento de la carga',l:[['E','Cansancio','café y bebidas energéticas','menos cansancio por ahora'],['E','Cansancio','dormir más (tarda en notarse)','menos cansancio de verdad'],['R','Más café','peor sueño','más dependencia del café']],e:'Tapas el cansancio crónico con cafeína en lugar de dormir más. Funciona hoy, pero empeora el sueño y cada vez necesitas más.',s:'Usa el parche solo como puente y dedica el esfuerzo a la solución de fondo, aunque tarde más en notarse.'},
+ {n:'Tragedia de los comunes',l:[['R','Lo que usa cada uno','beneficio individual','usar todavía más'],['E','Uso total','el recurso compartido se agota','menos beneficio para todos']],e:'Una persona experta a la que todo el equipo consulta «solo un momento» acaba sin tiempo para su propio trabajo; igual ocurre con un caladero o una nevera compartida.',s:'Haz visible el estado del recurso, acuerda reglas de uso y pon a alguien a cargo de cuidarlo.'},
+ {n:'Escalada',l:[['E','Lo que hace A','amenaza para B','B responde con más'],['E','Lo que hace B','amenaza para A','A responde con más']],e:'Dos tiendas en guerra de precios, o una discusión en la que cada frase sube un poco el tono de la anterior.',s:'Que una de las partes rebaje de forma unilateral, o redefinir la meta para que no consista en superar al otro.'},
+ {n:'Éxito para el exitoso',l:[['R','Éxito de A','más recursos para A','más éxito de A'],['R','Más para A','menos para B','menos éxito de B']],e:'El proyecto favorito recibe a la mejor gente, y eso «demuestra» que era el mejor proyecto, mientras el otro languidece.',s:'Reparte según el potencial y no solo según el resultado pasado, y reserva una parte de los recursos para lo nuevo.'}];
+$('#arq').innerHTML=AQ.map(a=>`<article><h3>${a.n}</h3>${a.l.map(([t,...s])=>`<div class="lp2"><b class="${t}">${t}</b><span>${s.join(' → ')} ↺</span></div>`).join('')}<p><b>Ejemplo.</b> ${a.e}</p><p><b>Salida.</b> ${a.s}</p></article>`).join('');
+
+/* ---------- rules ---------- */
+const RULES=['Cuando el mismo problema ocurra dos veces, mira qué pasó justo antes las dos veces.','Antes de cambiar una cosa, mira todo lo que la rodea y seguirá igual.','Trabaja en lo que entra y lo que sale, no mires el total cada día.','Para pronto lo que se alimenta a sí mismo y va a peor.','Si siempre vuelves al principio, cambia lo que te arrastra de vuelta.','Tras un cambio, júzgate por si lo mantienes, no por el resultado.','Cuando el progreso se pare, averigua qué se te ha acabado.','Arregla solo el paso donde se atasca todo, y vuelve a comprobar.','Busca un cambio que hagas una vez y funcione solo.','Para cada meta, decide qué harás cada día y a qué hora.','Haz fácil lo que quieres hacer y difícil lo que quieres evitar.','Si necesitas el mismo arreglo cada vez más, el arreglo es el problema.','Deja parte de tu dinero y tu tiempo sin planificar, a propósito.','Si un cambio falla dos veces, sube al siguiente nivel de la escalera.'];
+let ck={};try{ck=JSON.parse(localStorage.getItem('st-reglas')||'{}')||{}}catch(e){}
+$('#rl').innerHTML=RULES.map((r,i)=>`<li><label><input type="checkbox" id="rule${i}" ${ck[i]?'checked':''}><span>${r}</span></label></li>`).join('');
+const rlUp=()=>{const n=RULES.filter((r,i)=>ck[i]).length;out('rln',n+' de '+RULES.length);$('#rlp').style.width=(n/RULES.length*100)+'%'};
+$('#rl').addEventListener('change',e=>{const i=+e.target.id.slice(4);ck[i]=e.target.checked;try{localStorage.setItem('st-reglas',JSON.stringify(ck))}catch(err){}rlUp()});
+$('#rlc').addEventListener('click',()=>{navigator.clipboard.writeText(RULES.map((r,i)=>(i+1)+'. '+r).join('\n')).then(()=>out('rlm','Copiadas.'),()=>out('rlm','No se han podido copiar.'))});
+rlUp();
+
+/* ---------- wiring ---------- */
+const sync=()=>{
+ $$('.seg[data-k]').forEach(sg=>sg.querySelectorAll('button[data-v]').forEach(b=>b.setAttribute('aria-pressed',S[sg.dataset.k]===b.dataset.v)));
+ $$('button[data-t]').forEach(b=>b.setAttribute('aria-pressed',!!S[b.dataset.t]));
+};
+$$('.seg[data-k]').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;S[sg.dataset.k]=b.dataset.v;sync();D[sg.dataset.f]()}));
+$$('button[data-t]').forEach(b=>b.addEventListener('click',()=>{S[b.dataset.t]=!S[b.dataset.t];sync();D[b.dataset.f]()}));
+$$('input[type=range]').forEach(r=>r.addEventListener('input',()=>{S.v[r.id]=+r.value;if(r.id==='tin'||r.id==='tout'){clearInterval(tT);S.tm=24}D[r.dataset.f]()}));
+
+const ro=new ResizeObserver(es=>es.forEach(e=>{const f=e.target._d;if(f)f()}));
+[['tubch','tub'],['compch','comp'],['thch','th'],['shch','shr'],['lgch','lg'],['fxch','fx'],['prch','pr'],['anch','an'],['glch','gl']].forEach(([id,k])=>{const el=document.getElementById(id);el._d=k==='shr'?shDraw:D[k];ro.observe(el)});
+
+const H=window.claude?.hot;
+H?.snapshot?.(()=>({...S,tm:24}));
+const start=d=>{
+ if(d&&typeof d==='object')Object.assign(S,d);
+ Object.entries(S.v||{}).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
+ S.tm=24;sync();
+ ['ice','sys','tub','comp','th','shv','shr','lg','kit','ss','gl','fr','fx','sl','pr','an','mp','st'].forEach(k=>D[k]());
+};
+H?.ready?H.ready(start):start(H?.data??{});
+}
+</script>
+</body>
+</html>
