@@ -9,7 +9,9 @@ Una página web en español que explica el *systems thinking* con diagramas, sim
 
 **Ver la web:** https://migueldiazmds.github.io/pensamiento-sistemico/
 
-Es un único archivo, `index.html`, sin dependencias ni paso de compilación: basta con abrirlo en el navegador.
+Es una página estática, `index.html`, sin dependencias ni paso de compilación: basta con abrirla en el navegador. Tiene tema claro y oscuro (sigue al sistema o se elige en la barra de secciones). La tipografía es Instrument Sans, incluida en `fonts/` con su licencia SIL Open Font License.
+
+El diseño se revisó con la skill [Taste](https://github.com/Leonxlnx/taste-skill) (licencia MIT), instalada para este proyecto en `.claude/skills/design-taste-frontend/`.
 
 Los simuladores usan modelos sencillos y cifras de ejemplo: muestran cómo se comporta cada tipo de sistema, no predicen valores reales.
 
